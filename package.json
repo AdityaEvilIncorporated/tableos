@@ -2,7 +2,7 @@
   "name": "app",
   "private": true,
   "devDependencies": {
-    "@playwright/test": "^1.48.0",
+    "@playwright/test": "~1.65.0",
     "@types/node": "^22.0.0",
     "@types/pg": "^8.11.0",
     "pg": "^8.12.0"

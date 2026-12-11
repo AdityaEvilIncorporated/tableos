@@ -1,0 +1,13 @@
+{
+  "name": "app",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "pg": "^8.12.0"
+  },
+  "scripts": {
+    "test:acceptance": "npx playwright test -c tests/acceptance --reporter=line"
+  }
+}

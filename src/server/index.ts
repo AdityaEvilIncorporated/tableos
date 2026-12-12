@@ -141,21 +141,24 @@ export async function startServer(options: StartServerOptions = {}): Promise<Run
   const listener = getRequestListener(app.fetch);
   const server = createServer(listener);
 
-  await new Promise<void>((resolve, reject) => {
-    server.once('error', reject);
-    if (host === '::') {
-      // Dual-stack bind: accepts both IPv6 (localhost/::1) and IPv4 (127.0.0.1)
-      server.listen({ port, host: '::', ipv6Only: false }, () => {
+  const listen = (bindHost: string) =>
+    new Promise<void>((resolve, reject) => {
+      server.once('error', reject);
+      const opts = bindHost === '::' ? { port, host: '::', ipv6Only: false } : { port, host: bindHost };
+      server.listen(opts, () => {
         server.off('error', reject);
         resolve();
       });
-    } else {
-      server.listen({ port, host }, () => {
-        server.off('error', reject);
-        resolve();
-      });
-    }
-  });
+    });
+
+  try {
+    // Dual-stack bind: accepts both IPv6 (localhost/::1) and IPv4 (127.0.0.1)
+    await listen(host);
+  } catch (err) {
+    // Hosts without IPv6 support: fall back to all IPv4 interfaces.
+    if (host !== '::' || (err as NodeJS.ErrnoException).code !== 'EAFNOSUPPORT') throw err;
+    await listen('0.0.0.0');
+  }
 
   const addr = server.address();
   const actualPort = typeof addr === 'object' && addr ? addr.port : port;

@@ -1,0 +1,78 @@
+/* TableOS design tokens. Font: Public Sans (bundled locally via @fontsource/public-sans).
+   Contrast (WCAG AA = 4.5:1 text, 3:1 UI): light --text on --bg 15:1; --muted on --surface 6.3:1;
+   --on-primary on --primary 6.2:1; status text on its tint all >= 6:1. Dark: --text 14:1, --muted 7:1. */
+:root {
+  --font: 'Public Sans', system-ui, 'Segoe UI', sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+  --fs-money: 32px;
+  --fw-reg: 400;
+  --fw-med: 600;
+  --fw-bold: 700;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+  --tap: 44px;
+  --shadow-1: 0 1px 2px rgba(16, 40, 36, 0.1);
+  --shadow-2: 0 8px 24px rgba(16, 40, 36, 0.16);
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-modal: 100;
+  --z-toast: 200;
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --surface-2: #e9efed;
+  --border: #b9c7c3;
+  --text: #14211f;
+  --muted: #4f5f5c;
+  --primary: #0b6b5d;
+  --primary-hover: #085448;
+  --on-primary: #ffffff;
+  --accent: #c2410c;
+  --free-bg: #ddf2e4;
+  --free-fg: #17623a;
+  --busy-bg: #ffe9c2;
+  --busy-fg: #7a4300;
+  --billed-bg: #dce8fb;
+  --billed-fg: #1b479a;
+  --danger: #b42318;
+  --danger-bg: #fde4e1;
+  --ok: #17623a;
+  --warn: #7a4300;
+  --focus: #0b57d0;
+}
+
+[data-theme='dark'] {
+  --bg: #0f1819;
+  --surface: #17282a;
+  --surface-2: #20363a;
+  --border: #4a6468;
+  --text: #e8f0ee;
+  --muted: #a5b8b4;
+  --primary: #4fd1b5;
+  --primary-hover: #7be0ca;
+  --on-primary: #05201a;
+  --accent: #ff9a62;
+  --free-bg: #17402b;
+  --free-fg: #8fe0ae;
+  --busy-bg: #4a3510;
+  --busy-fg: #ffd27a;
+  --billed-bg: #1e3562;
+  --billed-fg: #afc9ff;
+  --danger: #ff8a80;
+  --danger-bg: #4a1d1a;
+  --ok: #8fe0ae;
+  --warn: #ffd27a;
+  --focus: #8ab4ff;
+}

@@ -1,6 +1,6 @@
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { request, expect } from '@playwright/test';
 import { Api, BASE, loadApp, newApi } from './api';
 
@@ -14,10 +14,11 @@ import { Api, BASE, loadApp, newApi } from './api';
  *   Requests carrying header `x-tableos-local-key: <localKey>` are the billing PC's own UI (no pairing needed).
  *   startTestHub rejects with the spec message when Connect this PC is refused.
  */
+const REPO_ROOT = process.env.BS_REPO_ROOT ?? resolve(__dirname, '../../..');
 const CANDIDATES = [
-  '../../hub/src/testing.ts', '../../hub/src/test-support.ts', '../../src/hub/testing.ts',
-  '../../src/hub/test-support.ts', '../../packages/hub/src/testing.ts', '../../hub/test-support/index.ts',
-];
+  'hub/src/testing.ts', 'hub/src/test-support.ts', 'src/hub/testing.ts',
+  'src/hub/test-support.ts', 'packages/hub/src/testing.ts', 'hub/test-support/index.ts',
+].map((p) => resolve(REPO_ROOT, p));
 
 export type HubOpts = {
   dataDir?: string; serverUrl?: string; email?: string; password?: string;

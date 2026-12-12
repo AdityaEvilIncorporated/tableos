@@ -1,5 +1,7 @@
 import { request, APIRequestContext, expect } from '@playwright/test';
 import { createHmac } from 'node:crypto';
+import * as path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export const BASE = `http://localhost:${process.env.PORT}`;
 
@@ -180,7 +182,7 @@ export async function uiSignIn(page: any, pin?: string) {
 export async function loadApp(candidates: string[]): Promise<any> {
   const errs: string[] = [];
   for (const c of candidates) {
-    try { return await import(new URL(c, `file://${process.cwd()}/`).href); } catch (e: any) { errs.push(`${c}: ${e.message}`); }
+    try { return await import(pathToFileURL(path.resolve(__dirname, '..', c)).href); } catch (e: any) { errs.push(`${c}: ${e.message}`); }
   }
   throw new Error('Could not import app module. Tried:\n' + errs.join('\n'));
 }

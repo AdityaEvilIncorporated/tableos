@@ -14,4 +14,4 @@ node dist/server/index.js >/tmp/server.log 2>&1 &
 SP=$!
 trap "kill $SP 2>/dev/null" EXIT
 for i in $(seq 60); do curl -sf http://127.0.0.1:$PORT/health >/dev/null && curl -sf http://localhost:$PORT/health >/dev/null && break; sleep 0.5; done
-npx playwright test -c tests/acceptance --reporter=line "$@" || { echo "--- server log tail"; tail -20 /tmp/server.log; exit 1; }
+npx playwright test -c scripts/playwright.local.config.ts --reporter=line "$@" || { echo "--- server log tail"; tail -20 /tmp/server.log; exit 1; }
